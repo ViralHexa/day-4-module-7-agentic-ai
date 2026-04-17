@@ -1,0 +1,73 @@
+# Multi-Agent Thread Contracts (To-Do App)
+
+Last verified against this repository: April 17, 2026
+
+## Thread Set
+
+- `intakeThread` (Intake Agent)
+- `priorityThread` (Priority Agent)
+- `scheduleThread` (Scheduling Agent)
+- `reviewThread` (Review Agent)
+- `coordinatorThread` (Coordinator Agent)
+
+## Thread Objectives
+
+1. `intakeThread`
+- Input: raw to-do text
+- Decision: cleaned task count and normalization quality
+- Output: cleaned task list
+- Next handoff: `priorityThread`
+
+2. `priorityThread`
+- Input: cleaned task list
+- Decision: urgency/importance/category scoring
+- Output: enriched task metadata with priority
+- Next handoff: `scheduleThread`
+
+3. `scheduleThread`
+- Input: enriched tasks
+- Decision: lane placement rules (`today`, `thisWeek`, `later`)
+- Output: draft board
+- Next handoff: `reviewThread`
+
+4. `reviewThread`
+- Input: draft board + enriched tasks
+- Decision: whether warnings exist
+- Output: warnings and adjustments guidance
+- Next handoff: `coordinatorThread`
+
+5. `coordinatorThread`
+- Input: all prior handoffs
+- Decision: annotate risky tasks and finalize results
+- Output: final response payload
+- Next handoff: published response
+
+## Stage Record Template
+
+```json
+{
+  "id": "review-agent-reviewing",
+  "title": "Reviewing",
+  "agent": "Review Agent",
+  "status": "warning",
+  "message": "Checked vague tasks and missing ownership details.",
+  "details": {
+    "input": "Draft board",
+    "decision": "Warnings detected.",
+    "handoff": "Review findings for Coordinator Agent.",
+    "changed": [
+      "Clarify vague tasks: Plan later.",
+      "Add recipient details for: Email manager."
+    ]
+  }
+}
+```
+
+## Success Conditions
+
+- All five threads are present.
+- Every thread shows at least one stage.
+- Review warnings are explicit when risks exist.
+- Coordinator Agent is the only final publisher.
+- Final board includes `today`, `thisWeek`, and `later`.
+

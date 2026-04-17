@@ -1,0 +1,79 @@
+# singleAgentThread Contract (To-Do App)
+
+Last verified against this repository: April 17, 2026
+
+## Thread Identity
+
+- Thread id: `singleAgentThread`
+- Title: `Single Agent Thread`
+- Agent: `Single Agent`
+- Ownership: end-to-end workflow in one continuous thread
+
+## Thread Objective
+
+Convert raw to-do text into a practical, prioritized task board with explicit reasoning and review notes.
+
+## Stage-by-Stage Thread Schema
+
+1. Understanding
+- Input: raw text from user
+- Decision: number of valid tasks after cleanup
+- Output: parsed task list
+- Handoff: planning step
+
+2. Planning
+- Input: cleaned tasks
+- Decision: task scoring and category assignment
+- Output: enriched tasks with priority metadata
+- Handoff: execution step
+
+3. Executing
+- Input: scored tasks
+- Decision: lane assignment rules (`today`, `thisWeek`, `later`)
+- Output: draft board
+- Handoff: review step
+
+4. Reviewing
+- Input: draft board and enriched task data
+- Decision: whether warnings exist
+- Output: warnings + adjustment guidance
+- Handoff: adjusting step
+
+5. Adjusting
+- Input: review findings
+- Decision: annotate risky tasks without breaking board structure
+- Output: adjusted board
+- Handoff: completed step
+
+6. Completed
+- Input: adjusted board and stage history
+- Decision: publish final single-thread workflow record
+- Output: API response payload
+- Handoff: `singleAgentThread` finalized
+
+## Stage Record Template
+
+Each stage record should follow:
+
+```json
+{
+  "id": "single-agent-understanding",
+  "title": "Understanding",
+  "agent": "Single Agent",
+  "status": "done",
+  "message": "Read and cleaned raw to-do text.",
+  "details": {
+    "input": "raw text",
+    "decision": "parsed 6 tasks",
+    "handoff": "planning input",
+    "changed": "normalized separators and removed empty lines"
+  }
+}
+```
+
+## Thread Success Conditions
+
+- The thread includes all six stages in order.
+- Review warnings are visible when risk exists.
+- Adjustment notes are attached when clarification is needed.
+- Final board is present and grouped into `today`, `thisWeek`, and `later`.

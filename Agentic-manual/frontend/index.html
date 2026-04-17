@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agentic To-Do App</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Agentic Manual</p>
+          <h1>To-Do Workflow Planner</h1>
+          <p class="subtitle">
+            Skill: <code id="skill-name">todo-single-agent-manager</code> | Primary Thread:
+            <code id="primary-thread">singleAgentThread</code>
+          </p>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Workflow mode">
+          <button id="mode-single" class="secondary active" type="button">Single Agent</button>
+          <button id="mode-multi" class="secondary" type="button">Multi Agent</button>
+        </div>
+      </header>
+
+      <section class="layout">
+        <form id="todo-form" class="panel input-panel">
+          <div class="panel-head">
+            <h2>Raw To-Do Input</h2>
+            <button id="sample-btn" class="secondary" type="button">Load Sample</button>
+          </div>
+          <textarea
+            id="todo-text"
+            rows="12"
+            aria-label="Raw to-do input"
+            placeholder="Add one task per line, or separate tasks with commas/semicolons."
+          ></textarea>
+          <p id="error" class="error" aria-live="polite"></p>
+          <button id="run-btn" type="submit">Run Single-Agent Workflow</button>
+        </form>
+
+        <section class="panel thread-panel" aria-labelledby="thread-title">
+          <div class="panel-head">
+            <h2 id="thread-title">Threads</h2>
+            <span id="thread-count" class="badge">0 threads</span>
+          </div>
+          <div id="threads" class="threads"></div>
+        </section>
+      </section>
+
+      <section class="panel board-panel" aria-label="Final task board">
+        <h2>Final Prioritized Board</h2>
+        <div class="lanes">
+          <article class="lane">
+            <h3>Today</h3>
+            <ul id="lane-today"></ul>
+          </article>
+          <article class="lane">
+            <h3>This Week</h3>
+            <ul id="lane-thisWeek"></ul>
+          </article>
+          <article class="lane">
+            <h3>Later</h3>
+            <ul id="lane-later"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel output-panel">
+        <div class="panel-head">
+          <h2>Output Contract Preview</h2>
+          <button id="copy-json-btn" class="secondary" type="button">Copy JSON</button>
+        </div>
+        <pre id="json-output">{}</pre>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
